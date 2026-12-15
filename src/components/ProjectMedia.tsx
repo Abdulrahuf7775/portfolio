@@ -56,14 +56,20 @@ export function ProjectMedia({
         <div className={`grid gap-4 ${images.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {images.map((img) => (
             <figure key={img.src} className="m-0 flex flex-col">
-              <div className="flex flex-1 items-center justify-center overflow-hidden rounded-xl border border-line bg-white">
+              <div
+                className={`flex items-center justify-center overflow-hidden rounded-xl border border-line ${
+                  img.photo ? "aspect-square bg-black/25" : "flex-1 bg-white"
+                }`}
+              >
                 <Image
                   src={img.src}
                   alt={img.alt}
                   width={img.width}
                   height={img.height}
                   sizes="(min-width: 900px) 420px, 92vw"
-                  className="h-auto max-h-[520px] w-auto max-w-full object-contain"
+                  className={
+                    img.photo ? "h-full w-full object-contain" : "h-auto max-h-[520px] w-auto max-w-full object-contain"
+                  }
                 />
               </div>
               <figcaption className="mt-2 text-[13px] text-mute">{img.caption}</figcaption>

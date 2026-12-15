@@ -1,6 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import {
   about,
@@ -131,48 +133,77 @@ function ProjectCard({ p }: { p: Project }) {
         <div className="text-xs font-bold text-mute">{p.meta}</div>
         <h3 className="mt-1 mb-2 text-lg leading-[1.35] font-bold">{p.name}</h3>
         <p className="mb-4 text-[15px] text-mute">{p.summary}</p>
-        <ProjectMedia videos={p.videos} images={p.images} name={p.name} />
-        <details className="more-details mb-3" open={p.featured}>
-          <summary className="flex min-h-8 cursor-pointer items-center text-sm font-bold text-acc">
-            {p.featured ? "How I built it" : "Read more"}
-          </summary>
-          {p.points.length > 0 && (
-            <ul className="mt-1.5 list-disc pl-[18px] text-[15px] text-mute">
-              {p.points.map((x) => (
-                <li key={x} className="mb-1.5">
-                  {x}
-                </li>
+        {p.slug ? (
+          // Short card: videos and one cover picture; the rest is on the project page.
+          <>
+            <ProjectMedia videos={p.videos} name={p.name} />
+            {p.images?.[0] && (
+              <Link href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="mb-4 block">
+                <Image
+                  src={p.images[0].src}
+                  alt=""
+                  width={p.images[0].width}
+                  height={p.images[0].height}
+                  sizes="(min-width: 900px) 700px, 92vw"
+                  className={`aspect-video w-full rounded-xl border border-line ${
+                    p.images[0].photo ? "object-cover" : "bg-white object-contain"
+                  }`}
+                />
+              </Link>
+            )}
+            <Link
+              href={`/projects/${p.slug}`}
+              className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-acc bg-[rgb(94_234_212/0.1)] px-5 text-sm font-bold text-acc"
+            >
+              See what I did <ArrowRight className="size-4" aria-hidden />
+              <span className="sr-only">on {p.name}</span>
+            </Link>
+          </>
+        ) : (
+          <>
+            <details className="more-details mb-3" open={p.featured}>
+              <summary className="flex min-h-8 cursor-pointer items-center text-sm font-bold text-acc">
+                {p.featured ? "How I built it" : "Read more"}
+              </summary>
+              {p.points.length > 0 && (
+                <ul className="mt-1.5 list-disc pl-[18px] text-[15px] text-mute">
+                  {p.points.map((x) => (
+                    <li key={x} className="mb-1.5">
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {p.groups?.map((g) => (
+                <div key={g.label} className="mt-3">
+                  <h4 className="mb-1 text-sm font-bold text-ink">{g.label}</h4>
+                  <ul className="list-disc pl-[18px] text-[15px] text-mute">
+                    {g.points.map((x) => (
+                      <li key={x} className="mb-1.5">
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-          )}
-          {p.groups?.map((g) => (
-            <div key={g.label} className="mt-3">
-              <h4 className="mb-1 text-sm font-bold text-ink">{g.label}</h4>
-              <ul className="list-disc pl-[18px] text-[15px] text-mute">
-                {g.points.map((x) => (
-                  <li key={x} className="mb-1.5">
-                    {x}
+            </details>
+            {p.links && p.links.length > 0 && (
+              <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1">
+                {p.links.map((l) => (
+                  <li key={l.href}>
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center gap-1.5 border-b border-acc text-sm font-bold"
+                    >
+                      {l.label} <ArrowRight className="size-4" aria-hidden />
+                    </a>
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </details>
-        {p.links && p.links.length > 0 && (
-          <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1">
-            {p.links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-1.5 border-b border-acc text-sm font-bold"
-                >
-                  {l.label} <ArrowRight className="size-4" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
+            )}
+          </>
         )}
         <Tags items={p.tags} />
       </div>

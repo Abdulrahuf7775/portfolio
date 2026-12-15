@@ -29,12 +29,16 @@ export type ProjectImage = {
   caption: string;
   width: number;
   height: number;
+  /** Photographs get an even square frame; diagrams and screenshots keep the white one. */
+  photo?: boolean;
 };
 
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
   name: string;
+  /** Gives the project its own page at /projects/<slug>; the card then stays short. */
+  slug?: string;
   meta: string;
   metric: string;
   metricLabel: string;
@@ -98,7 +102,7 @@ export const about = {
   // **bold** marks highlighted phrases.
   paragraphs: [
     "I'm a **Mechatronics Engineering graduate** from the Federal University of Technology, Minna, where I finished with a **First Class (CGPA 4.70/5.00)**. My work sits where hardware meets intelligence: I wire up the sensors, write the firmware, tune the controllers, and then train the models that turn raw readings into decisions.",
-    "Two projects show the range. I led the team behind a **self-balancing delivery robot**, where I worked on sensor calibration, embedded C++ firmware and PID tuning, and which became a conference paper presented at the LSU African in Research Program 2.0. For my final-year project I built the **sensor and LoRa radio hardware** of a soil-monitoring system, while teammates worked on the prediction and advisory layers.",
+    "Two projects show the range. I led the team behind a **self-balancing delivery robot**, where I worked on sensor calibration, embedded C++ firmware and PID tuning, and which became a conference paper presented at the LSU African in Research Program 2.0. For my final-year project I built the **sensor and LoRa radio hardware** of a soil-monitoring system, while my teammate worked on the prediction and advisory layers.",
     "I've also worked in industry, first in the **Automation Department at NNPC**, where I kept equipment records and engineering documentation for automation systems, then as a technical intern at **NITDA's National Centre for Artificial Intelligence and Robotics**, where I did Python data work and built dataset-preparation and model-training pipelines.",
     "I'm now looking for graduate and junior roles in **embedded systems, controls, robotics and IoT**, with applied AI/ML as a supporting strength. I'm based in Ilorin and looking at Lagos-area, remote and international opportunities. Outside work, you'll find me tinkering with DIY electronics, analysing football stats, or working through maths challenges.",
   ],
@@ -144,6 +148,7 @@ export const experience: Entry[] = [
 export const projects: Project[] = [
   {
     name: "Self-Balancing Delivery Robot",
+    slug: "self-balancing-robot",
     meta: "2024 — 2026 · Team leader · Arduino Uno build",
     metric: "PID",
     metricLabel: "balance control, conference paper",
@@ -174,39 +179,104 @@ export const projects: Project[] = [
   },
   {
     name: "Soil Doctor: Multi-Sensor Soil Monitoring over LoRa",
-    meta: "2026 · Final-year project · Sensor hardware and LoRa link by me",
+    slug: "soil-doctor",
+    meta: "2026 · Two-person final-year project · Sensor hardware and LoRa system by me",
     metric: "LoRa",
     metricLabel: "long-range sensor-to-gateway link",
     summary:
-      "A solar-powered system that reads soil conditions in the field and sends them to a gateway over long-range radio, so a farm needs no Wi-Fi or mobile signal.",
+      "Solar-powered field nodes read soil conditions and send them by long-range radio to a gateway that raises alerts, so readings can leave a field that has no Wi-Fi. A teammate built the web app and machine-learning side on top of that data.",
     points: [],
     groups: [
       {
-        label: "My contribution: sensor hardware and LoRa link",
+        label: "My part: sensor nodes",
         points: [
-          "Built the ESP32 field nodes: a capacitive 7-in-1 RS485 probe for soil moisture, temperature, pH and NPK, plus a GPS module that tags every reading with its location",
-          "Wrote the embedded firmware for the nodes and the gateway",
-          "Set up the 433 MHz SX1278 LoRa link from the nodes to a central gateway, with solar-battery power and duty cycling to cut node power use by about 36%",
-          "Field-tested a three-node prototype on a working farm, with LoRa holding over 50 to 300 m when the gateway was in line of sight",
+          "ESP32 nodes reading a 7-in-1 RS485 probe (including NPK, pH, EC, moisture and temperature), a capacitive moisture sensor, a DHT11 and a NEO-6M GPS",
+          "Power from a solar panel, TP4056 charge controller, 18650 cells and a boost converter",
+          "C++ firmware that reads the probe over Modbus with a CRC check and sends a GPS-tagged packet over a 433 MHz SX1278 LoRa module every three minutes",
         ],
       },
       {
-        label: "Team contribution: prediction and advice",
+        label: "My part: gateway",
         points: [
-          "Teammates worked on LSTM-based prediction of soil conditions",
-          "Israel Durotoye built the retrieval-based advisory layer",
+          "ESP32 gateway firmware that receives the node packets and raises threshold-based alerts on the device itself",
+          "Serves its own web page, can fall back to its own Wi-Fi access point, and forwards readings to Supabase, Firebase and Google Sheets when online",
+        ],
+      },
+      {
+        label: "Field test on a working farm",
+        points: [
+          "Deployed three nodes in July 2026; two reported during the recorded session and one was offline",
+          "The link held at 50 to 300 m with line of sight. Sloping ground interrupted it until the node was repositioned",
+          "In very dry soil the NPK readings fell to near zero, a limit of the probe worth knowing before trusting nutrient values",
+        ],
+      },
+      {
+        label: "Teammate's part: Israel Durotoye",
+        points: [
+          "Built the SOILNET web app, LSTM models for crop recommendation, forecasting and anomaly screening, and a retrieval-augmented assistant that turns readings into advice",
+          "Alongside the hardware feed, the app also uses simulated sensor nodes",
         ],
       },
     ],
-    tags: ["ESP32", "LoRa SX1278", "RS485", "GPS", "Embedded C++", "IoT"],
+    tags: ["ESP32", "LoRa SX1278", "RS485 Modbus", "GPS", "Embedded C++", "Solar power", "IoT"],
     color: "#5eead4",
     featured: true,
+    images: [
+      {
+        src: "/projects/soil/node-field.jpg",
+        photo: true,
+        alt: "Sensor node enclosure with solar panel on the ground among young crops",
+        caption: "A node deployed on the farm.",
+        width: 670,
+        height: 713,
+      },
+      {
+        src: "/projects/soil/node-mound.jpg",
+        photo: true,
+        alt: "Sensor node on a raised soil mound with its probe inserted in the soil",
+        caption: "A node on a dry raised mound, probe in the soil.",
+        width: 726,
+        height: 825,
+      },
+      {
+        src: "/projects/soil/node-parts.jpg",
+        photo: true,
+        alt: "Five-pin soil probe and small solar panel laid on the white enclosure lid",
+        caption: "The 7-in-1 RS485 soil probe and solar panel.",
+        width: 788,
+        height: 854,
+      },
+      {
+        src: "/projects/soil/node-enclosure.jpg",
+        photo: true,
+        alt: "Closed white sensor node enclosure with a solar panel on top",
+        caption: "Assembled node enclosure.",
+        width: 669,
+        height: 435,
+      },
+      {
+        src: "/projects/soil/app-dashboard.jpg",
+        alt: "SOILNET dashboard showing soil readings and a field report for a simulated node",
+        caption: "Teammate's web app (Israel Durotoye): dashboard, shown with a simulated node.",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/soil/app-assistant.jpg",
+        alt: "Soil Doctor assistant report with a recommended action for a rice field",
+        caption: "Teammate's assistant (Israel Durotoye): advice report for a simulated node.",
+        width: 1440,
+        height: 1049,
+      },
+    ],
     links: [
-      { label: "Code and documentation on GitHub", href: "https://github.com/Abdulrahuf7775/FinalYearProject" },
+      { label: "My hardware and firmware repo", href: "https://github.com/Abdulrahuf7775/FinalYearProject" },
+      { label: "Israel's software repo", href: "https://github.com/Israel-Durotoye/final-year-project" },
     ],
   },
   {
     name: "L298N Motor-Driver Board (KiCad)",
+    slug: "motor-driver-board",
     meta: "Schematic and PCB layout · KiCad",
     metric: "L298N",
     metricLabel: "dual H-bridge driver design",
