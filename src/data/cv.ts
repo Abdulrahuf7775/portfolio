@@ -9,6 +9,30 @@ export type Entry = {
   tags?: string[];
 };
 
+/**
+ * A video for a project card. It only appears if `src` and `poster` both point
+ * to real files in /public. Always say which hardware version is on screen in
+ * `version` (for example "Arduino Uno build"), and describe only what the
+ * footage actually shows in `caption`.
+ */
+export type ProjectVideo = {
+  src: string; // e.g. "/videos/robot-balancing.mp4" (H.264 MP4 plays on phones)
+  poster: string; // e.g. "/videos/robot-balancing.jpg"
+  caption: string;
+  version?: string;
+  type?: string; // defaults to video/mp4
+};
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+export type ProjectLink = { label: string; href: string };
+
 export type Project = {
   name: string;
   meta: string;
@@ -16,9 +40,14 @@ export type Project = {
   metricLabel: string;
   summary: string;
   points: string[];
+  /** Optional labelled lists, shown instead of `points` (e.g. my part vs the team's). */
+  groups?: { label: string; points: string[] }[];
   tags: string[];
   color: string;
   featured?: boolean;
+  videos?: ProjectVideo[];
+  images?: ProjectImage[];
+  links?: ProjectLink[];
 };
 
 export const profile = {
@@ -26,16 +55,16 @@ export const profile = {
   initials: "AA",
   role: "Mechatronics Engineer",
   location: "Ilorin, Nigeria",
-  status: "Open to graduate trainee and full-time roles",
+  status: "Open to graduate and junior engineering roles",
   pitch: {
     before: "I build ",
     em1: "embedded systems",
-    middle: ", robots and IoT devices, and the ",
-    em2: "machine learning",
-    after: " that makes them smarter.",
+    middle: ", robots and IoT devices, and add ",
+    em2: "applied machine learning",
+    after: " where it helps.",
   },
   sidebarBlurb:
-    "Embedded systems, AI and machine learning, control systems and IoT. First Class B.Eng., FUT Minna.",
+    "Embedded systems, controls, robotics and IoT, with applied AI/ML. First Class B.Eng., FUT Minna.",
   email: "abdulrahuf77750@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/abdulrauf-abdulrauf-67877a247",
@@ -56,10 +85,10 @@ export const glance = {
     label:
       "First Class B.Eng. in Mechatronics Engineering, Federal University of Technology, Minna. On the VC Academic Merit List every year from 100 to 500 Level.",
   },
-  stats: [
-    { value: "96", unit: "%", label: "Accuracy of my LSTM soil-health model in field tests" },
+  stats: <{ value: string; unit?: string; label: string }[]>[
+    { value: "5+", label: "Students I led on the self-balancing robot team" },
     { value: "2", label: "Internships at NNPC and NITDA/NCAIR" },
-    { value: "9", label: "Engineering projects built" },
+    { value: "10", label: "Engineering projects built or designed" },
     { value: "1", label: "Conference paper on robotics" },
   ],
 };
@@ -69,9 +98,9 @@ export const about = {
   // **bold** marks highlighted phrases.
   paragraphs: [
     "I'm a **Mechatronics Engineering graduate** from the Federal University of Technology, Minna, where I finished with a **First Class (CGPA 4.70/5.00)**. My work sits where hardware meets intelligence: I wire up the sensors, write the firmware, tune the controllers, and then train the models that turn raw readings into decisions.",
-    "My final-year project is a good example. I built a soil-monitoring system that reads moisture, temperature, pH and nutrients, sends the data over long-range LoRa radio, and uses an **LSTM model to predict soil health with 96% accuracy**. Before that I led the team behind a **self-balancing delivery robot**, which became a conference paper presented at the LSU African in Research Program 2.0.",
-    "I've also worked in industry, first in the **Automation Department at NNPC**, then as a technical intern at **NITDA's National Centre for Artificial Intelligence and Robotics**, where I worked on sports analytics and weather forecasting.",
-    "I'm now looking for graduate trainee or full-time roles in **embedded systems, AI/ML or control engineering**. Outside work, you'll find me tinkering with DIY electronics, analysing football stats, or working through maths challenges.",
+    "Two projects show the range. I led the team behind a **self-balancing delivery robot**, where I worked on sensor calibration, embedded C++ firmware and PID tuning, and which became a conference paper presented at the LSU African in Research Program 2.0. For my final-year project I built the **sensor and LoRa radio hardware** of a soil-monitoring system, while teammates worked on the prediction and advisory layers.",
+    "I've also worked in industry, first in the **Automation Department at NNPC**, where I kept equipment records and engineering documentation for automation systems, then as a technical intern at **NITDA's National Centre for Artificial Intelligence and Robotics**, where I did Python data work and built dataset-preparation and model-training pipelines.",
+    "I'm now looking for graduate and junior roles in **embedded systems, controls, robotics and IoT**, with applied AI/ML as a supporting strength. I'm based in Ilorin and looking at Lagos-area, remote and international opportunities. Outside work, you'll find me tinkering with DIY electronics, analysing football stats, or working through maths challenges.",
   ],
 };
 
@@ -114,36 +143,99 @@ export const experience: Entry[] = [
 
 export const projects: Project[] = [
   {
-    name: "Multi-Sensor Soil Monitoring with LoRa and LSTM Prediction",
-    meta: "2026 · Final-year project",
-    metric: "96%",
-    metricLabel: "prediction accuracy",
-    summary: "A precision-farming system that measures what's happening in the soil and predicts what will happen next.",
-    points: [
-      "Built the sensor node with soil moisture, temperature, pH and NPK sensors, with every reading tagged by its location",
-      "Sent the data over LoRa radio to a remote gateway, so the system covers large farms without Wi-Fi",
-      "Trained an LSTM model with a retrieval-augmented (RAG) layer to forecast moisture levels, suggest irrigation schedules and estimate crop yield",
-      "In field tests the hardware read every soil parameter accurately and the model reached 96% accuracy",
-    ],
-    tags: ["LoRa SX1278", "Embedded C++", "LSTM", "RAG", "IoT"],
-    color: "#5eead4",
-    featured: true,
-  },
-  {
     name: "Self-Balancing Delivery Robot",
-    meta: "2024 — 2026 · Team leader",
+    meta: "2024 — 2026 · Team leader · Arduino Uno build",
     metric: "PID",
-    metricLabel: "control, conference paper",
-    summary: "A three-wheeled robot that keeps itself upright as it moves, built for small deliveries.",
+    metricLabel: "balance control, conference paper",
+    summary:
+      "A three-wheeled robot that keeps itself upright, built as a small delivery platform and written up as a conference paper.",
     points: [
-      "Built it on an Arduino Uno with an MPU6050 motion sensor and an L298N motor driver",
-      "Wrote and optimised the embedded C++ firmware, and calibrated the sensor so the robot always knows its exact tilt",
-      "Tuned a PID controller that keeps it stable on flat and slightly uneven ground",
-      "Led a team of 5+ students from concept to a paper presented at the LSU African in Research Program 2.0",
+      "Led a team of 5+ students from first concept to a paper presented at the LSU African in Research Program 2.0 on 14 February 2026",
+      "Built the Arduino Uno version around an MPU6050 motion sensor and an L298N motor driver",
+      "Calibrated the MPU6050 so the controller gets a reliable tilt reading",
+      "Wrote and optimised the embedded C++ firmware, including the feedback loop",
+      "Tuned the PID balance controller, with MATLAB supporting the tuning work",
     ],
-    tags: ["Arduino", "MPU6050", "PID", "C++"],
+    tags: ["Arduino Uno", "MPU6050", "Embedded C++", "PID tuning", "MATLAB", "Team leadership"],
     color: "#818cf8",
     featured: true,
+    // Add the robot video here once the file is in public/videos/. It shows only
+    // when src and poster both exist. Say which build is on screen (Arduino Uno
+    // or ESP32) in `version`, and describe only what the footage shows.
+    // videos: [
+    //   {
+    //     src: "/videos/robot-balancing.mp4",
+    //     poster: "/videos/robot-balancing.jpg",
+    //     version: "Arduino Uno build",
+    //     caption: "The robot ... (describe exactly what the clip shows)",
+    //   },
+    // ],
+    videos: [],
+  },
+  {
+    name: "Soil Doctor: Multi-Sensor Soil Monitoring over LoRa",
+    meta: "2026 · Final-year project · Sensor hardware and LoRa link by me",
+    metric: "LoRa",
+    metricLabel: "long-range sensor-to-gateway link",
+    summary:
+      "A solar-powered system that reads soil conditions in the field and sends them to a gateway over long-range radio, so a farm needs no Wi-Fi or mobile signal.",
+    points: [],
+    groups: [
+      {
+        label: "My contribution: sensor hardware and LoRa link",
+        points: [
+          "Built the ESP32 field nodes: a capacitive 7-in-1 RS485 probe for soil moisture, temperature, pH and NPK, plus a GPS module that tags every reading with its location",
+          "Wrote the embedded firmware for the nodes and the gateway",
+          "Set up the 433 MHz SX1278 LoRa link from the nodes to a central gateway, with solar-battery power and duty cycling to cut node power use by about 36%",
+          "Field-tested a three-node prototype on a working farm, with LoRa holding over 50 to 300 m when the gateway was in line of sight",
+        ],
+      },
+      {
+        label: "Team contribution: prediction and advice",
+        points: [
+          "Teammates worked on LSTM-based prediction of soil conditions",
+          "Israel Durotoye built the retrieval-based advisory layer",
+        ],
+      },
+    ],
+    tags: ["ESP32", "LoRa SX1278", "RS485", "GPS", "Embedded C++", "IoT"],
+    color: "#5eead4",
+    featured: true,
+    links: [
+      { label: "Code and documentation on GitHub", href: "https://github.com/Abdulrahuf7775/FinalYearProject" },
+    ],
+  },
+  {
+    name: "L298N Motor-Driver Board (KiCad)",
+    meta: "Schematic and PCB layout · KiCad",
+    metric: "L298N",
+    metricLabel: "dual H-bridge driver design",
+    summary:
+      "A schematic and two-layer PCB layout for a dual H-bridge motor driver with its own 5 V regulator, designed in KiCad.",
+    points: [
+      "Schematic: an L298N dual H-bridge for two DC motors, 1N5822 Schottky diodes on the motor outputs, an LM7805 5 V regulator with input and output capacitors, a power LED and a 7-pin control header",
+      "Layout: a two-layer through-hole board with screw terminals for the motors and the supply, routed in KiCad",
+      "Shown as a design project. No fabrication or bench-test results are published for this board.",
+    ],
+    tags: ["KiCad", "PCB design", "Schematic capture", "L298N", "Motor drivers"],
+    color: "#38bdf8",
+    featured: true,
+    images: [
+      {
+        src: "/projects/motor-driver-layout.png",
+        alt: "3D render of the motor-driver PCB layout showing the L298N, eight diodes, screw terminals and capacitors on a dark green board",
+        caption: "3D render of the board layout, exported from my KiCad project.",
+        width: 1179,
+        height: 1352,
+      },
+      {
+        src: "/projects/motor-driver-schematic.png",
+        alt: "Schematic of the motor driver: L298N with eight 1N5822 diodes, an LM7805 regulator, screw terminals and a power LED",
+        caption: "Schematic, exported from the same KiCad project.",
+        width: 1700,
+        height: 1650,
+      },
+    ],
   },
   {
     name: "Sun-Tracking Solar Panel",
@@ -259,7 +351,7 @@ export const education: Entry[] = [
     points: [
       "CGPA 4.70 / 5.00, consistently among the top students in the department",
       "VC Academic Merit List five years running, from 100 to 500 Level",
-      "Final-year project: Multi-Sensor Soil Monitoring and LoRa Communication System for Precision Farming, with an LSTM model for prediction",
+      "Final-year project: Design and Implementation of a Multi-Sensor Soil Monitoring and LoRa Communication System for Precision Farming Applications",
       "Coursework: Embedded Systems, Control Systems, Robotics and Automation, Digital Electronics, MEMS, Machine Learning, Signal Processing",
     ],
   },
@@ -284,17 +376,17 @@ export const certifications = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Embedded and hardware", items: ["Arduino", "ESP32", "STM32", "Raspberry Pi", "NodeMCU", "LoRa (SX1278)", "MPU6050 IMU", "PID control", "PCB design", "Sensors and motors"] },
+  { group: "Embedded and hardware", items: ["Arduino", "ESP32", "STM32", "Raspberry Pi", "NodeMCU", "LoRa (SX1278)", "MPU6050 IMU", "PID control", "PCB design (KiCad)", "Sensors and motors"] },
   { group: "AI and machine learning", items: ["PyTorch", "TensorFlow", "Scikit-learn", "YOLO", "OpenCV", "LSTM", "RAG", "CNNs"] },
   { group: "Data science", items: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "EDA", "Feature engineering"] },
   { group: "Programming", items: ["Python", "C++", "C#", "JavaScript", "Solidity", "HTML/CSS", "Flask"] },
-  { group: "Engineering software", items: ["MATLAB", "Proteus", "AutoCAD", "Autodesk Fusion", "Photoshop"] },
+  { group: "Engineering software", items: ["MATLAB", "KiCad", "Proteus", "AutoCAD", "Autodesk Fusion", "Photoshop"] },
   { group: "Languages", items: ["English (professional)", "Yoruba (native)"] },
 ];
 
 export const contact = {
   heading: "Let's build something smart together.",
-  body: "I'm open to graduate trainee and full-time roles in embedded systems, AI/ML and control engineering. Email is the fastest way to reach me. I'm based in Ilorin, Kwara State, Nigeria. References are available on request.",
+  body: "I'm open to graduate and junior roles in embedded systems, controls, robotics and IoT, with applied AI/ML as a supporting strength. I'm based in Ilorin, Nigeria, and looking at Lagos-area, remote and international opportunities. Email is the fastest way to reach me. References are available on request.",
 };
 
 export const sections = [

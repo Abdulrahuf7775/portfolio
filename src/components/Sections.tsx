@@ -17,6 +17,7 @@ import {
   type Project,
 } from "@/data/cv";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
+import { ProjectMedia } from "./ProjectMedia";
 
 /** Renders **bold** spans from the data file. */
 function Rich({ text }: { text: string }) {
@@ -129,19 +130,50 @@ function ProjectCard({ p }: { p: Project }) {
       <div className="px-[18px] pt-4 pb-5">
         <div className="text-xs font-bold text-mute">{p.meta}</div>
         <h3 className="mt-1 mb-2 text-lg leading-[1.35] font-bold">{p.name}</h3>
-        <p className="mb-3 text-[15px] text-mute">{p.summary}</p>
+        <p className="mb-4 text-[15px] text-mute">{p.summary}</p>
+        <ProjectMedia videos={p.videos} images={p.images} name={p.name} />
         <details className="more-details mb-3" open={p.featured}>
           <summary className="flex min-h-8 cursor-pointer items-center text-sm font-bold text-acc">
             {p.featured ? "How I built it" : "Read more"}
           </summary>
-          <ul className="mt-1.5 list-disc pl-[18px] text-[15px] text-mute">
-            {p.points.map((x) => (
-              <li key={x} className="mb-1.5">
-                {x}
+          {p.points.length > 0 && (
+            <ul className="mt-1.5 list-disc pl-[18px] text-[15px] text-mute">
+              {p.points.map((x) => (
+                <li key={x} className="mb-1.5">
+                  {x}
+                </li>
+              ))}
+            </ul>
+          )}
+          {p.groups?.map((g) => (
+            <div key={g.label} className="mt-3">
+              <h4 className="mb-1 text-sm font-bold text-ink">{g.label}</h4>
+              <ul className="list-disc pl-[18px] text-[15px] text-mute">
+                {g.points.map((x) => (
+                  <li key={x} className="mb-1.5">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </details>
+        {p.links && p.links.length > 0 && (
+          <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1">
+            {p.links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-8 items-center gap-1.5 border-b border-acc text-sm font-bold"
+                >
+                  {l.label} <ArrowRight className="size-4" aria-hidden />
+                </a>
               </li>
             ))}
           </ul>
-        </details>
+        )}
         <Tags items={p.tags} />
       </div>
     </motion.article>
