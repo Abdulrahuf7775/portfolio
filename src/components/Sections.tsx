@@ -134,9 +134,8 @@ function ProjectCard({ p }: { p: Project }) {
         <h3 className="mt-1 mb-2 text-lg leading-[1.35] font-bold">{p.name}</h3>
         <p className="mb-4 text-[15px] text-mute">{p.summary}</p>
         {p.slug ? (
-          // Short card: videos and one cover picture; the rest is on the project page.
+          // Short card: one cover picture. Videos and the rest are on the project page.
           <>
-            <ProjectMedia videos={p.videos} name={p.name} />
             {p.images?.[0] && (
               <Link href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="mb-4 block">
                 <Image
@@ -145,7 +144,7 @@ function ProjectCard({ p }: { p: Project }) {
                   width={p.images[0].width}
                   height={p.images[0].height}
                   sizes="(min-width: 900px) 700px, 92vw"
-                  className={`aspect-video w-full rounded-xl border border-line ${
+                  className={`aspect-[4/3] w-full rounded-xl border border-line ${
                     p.images[0].photo ? "object-cover" : "bg-white object-contain"
                   }`}
                 />

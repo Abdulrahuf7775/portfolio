@@ -21,6 +21,9 @@ export type ProjectVideo = {
   caption: string;
   version?: string;
   type?: string; // defaults to video/mp4
+  /** Set both for a portrait clip so the player keeps its shape. */
+  width?: number;
+  height?: number;
 };
 
 export type ProjectImage = {
@@ -153,7 +156,7 @@ export const projects: Project[] = [
     metric: "PID",
     metricLabel: "balance control, conference paper",
     summary:
-      "A three-wheeled robot that keeps itself upright, built as a small delivery platform and written up as a conference paper.",
+      "A robot that keeps itself upright on two wheels, built as a small delivery platform and written up as a conference paper.",
     points: [
       "Led a team of 5+ students from first concept to a paper presented at the LSU African in Research Program 2.0 on 14 February 2026",
       "Built the Arduino Uno version around an MPU6050 motion sensor and an L298N motor driver",
@@ -164,18 +167,34 @@ export const projects: Project[] = [
     tags: ["Arduino Uno", "MPU6050", "Embedded C++", "PID tuning", "MATLAB", "Team leadership"],
     color: "#818cf8",
     featured: true,
-    // Add the robot video here once the file is in public/videos/. It shows only
-    // when src and poster both exist. Say which build is on screen (Arduino Uno
-    // or ESP32) in `version`, and describe only what the footage shows.
-    // videos: [
-    //   {
-    //     src: "/videos/robot-balancing.mp4",
-    //     poster: "/videos/robot-balancing.jpg",
-    //     version: "Arduino Uno build",
-    //     caption: "The robot ... (describe exactly what the clip shows)",
-    //   },
-    // ],
-    videos: [],
+    images: [
+      {
+        src: "/projects/robot/structure.jpg",
+        alt: "Two-wheeled robot with stacked wooden decks on threaded rods, carrying a laptop",
+        caption: "The structure: stacked wooden decks on threaded rods, on two wheels.",
+        width: 464,
+        height: 464,
+        photo: true,
+      },
+      {
+        src: "/projects/robot/side.jpg",
+        alt: "Side view of the robot standing upright with a laptop on top",
+        caption: "Side view, upright with a laptop as the load.",
+        width: 464,
+        height: 464,
+        photo: true,
+      },
+    ],
+    videos: [
+      {
+        src: "/videos/robot-balancing.mp4",
+        poster: "/videos/robot-balancing.jpg",
+        version: "Arduino Uno build",
+        caption: "Staying upright on two wheels and moving across a tiled floor with a laptop on top. No sound.",
+        width: 464,
+        height: 832,
+      },
+    ],
   },
   {
     name: "Soil Doctor: Multi-Sensor Soil Monitoring over LoRa",

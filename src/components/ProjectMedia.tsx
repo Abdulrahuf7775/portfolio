@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ProjectImage, ProjectVideo } from "@/data/cv";
 
 /**
- * Videos and images for a project card.
+ * Images, then videos, for a project.
  *
  * Nothing is rendered unless a real file is listed in `src/data/cv.ts`, so a
  * project with no media never shows an empty player or a placeholder.
@@ -24,34 +24,6 @@ export function ProjectMedia({
 
   return (
     <div className="mb-5 grid gap-4">
-      {playable.map((v) => (
-        <figure key={v.src} className="m-0">
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster={v.poster}
-            aria-label={`${name}: ${v.caption}`}
-            className="aspect-video w-full rounded-xl border border-line bg-black"
-          >
-            <source src={v.src} type={v.type ?? "video/mp4"} />
-            Your browser can&apos;t play this video.{" "}
-            <a href={v.src} className="underline">
-              Download it instead
-            </a>
-            .
-          </video>
-          <figcaption className="mt-2 text-[13px] text-mute">
-            {v.version && (
-              <b className="mr-1.5 rounded-full bg-[rgb(94_234_212/0.1)] px-2 py-0.5 text-xs font-bold text-acc">
-                {v.version}
-              </b>
-            )}
-            {v.caption}
-          </figcaption>
-        </figure>
-      ))}
-
       {images.length > 0 && (
         <div className={`grid gap-4 ${images.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {images.map((img) => (
@@ -77,6 +49,37 @@ export function ProjectMedia({
           ))}
         </div>
       )}
+
+      {playable.map((v) => (
+        <figure key={v.src} className="m-0">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={v.poster}
+            aria-label={`${name}: ${v.caption}`}
+            style={v.width && v.height ? { aspectRatio: `${v.width} / ${v.height}` } : undefined}
+            className={`rounded-xl border border-line bg-black ${
+              v.width && v.height && v.height > v.width ? "mx-auto block w-full max-w-[280px]" : "aspect-video w-full"
+            }`}
+          >
+            <source src={v.src} type={v.type ?? "video/mp4"} />
+            Your browser can&apos;t play this video.{" "}
+            <a href={v.src} className="underline">
+              Download it instead
+            </a>
+            .
+          </video>
+          <figcaption className="mt-2 text-center text-[13px] text-mute">
+            {v.version && (
+              <b className="mr-1.5 rounded-full bg-[rgb(94_234_212/0.1)] px-2 py-0.5 text-xs font-bold text-acc">
+                {v.version}
+              </b>
+            )}
+            {v.caption}
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
