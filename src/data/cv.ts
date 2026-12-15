@@ -46,8 +46,7 @@ export const profile = {
   // Put a photo at public/hero.jpg and set this to "/hero.jpg".
   // Until then the illustrated landscape is shown.
   heroImage: null as string | null,
-  // Put a headshot at public/avatar.jpg and set this to "/avatar.jpg".
-  avatar: null as string | null,
+  avatar: "/avatar.webp" as string | null,
 };
 
 export const glance = {

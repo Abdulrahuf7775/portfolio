@@ -8,7 +8,7 @@ export function Avatar({ className = "" }: { className?: string }) {
       className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-linear-135 from-edge to-panel2 font-extrabold text-acc ${className}`}
     >
       {profile.avatar ? (
-        <Image src={profile.avatar} alt={profile.name} fill sizes="132px" className="object-cover" />
+        <Image src={profile.avatar} alt={profile.name} fill sizes="132px" className="origin-[50%_30%] scale-[1.3] object-cover object-[50%_18%]" />
       ) : (
         profile.initials
       )}
