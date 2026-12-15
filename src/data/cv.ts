@@ -41,7 +41,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/abdulrauf-abdulrauf-67877a247",
     github: "https://github.com/Abdulrahuf7775",
     // Put the PDF at public/cv.pdf and set this to "/cv.pdf".
-    cv: null as string | null,
+    cv: "/cv.pdf" as string | null,
   },
   // Put a photo at public/hero.jpg and set this to "/hero.jpg".
   // Until then the illustrated landscape is shown.
