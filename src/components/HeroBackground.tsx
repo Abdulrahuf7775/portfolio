@@ -10,14 +10,26 @@ const stars = Array.from({ length: 70 }, (_, i) => {
 export default function HeroBackground() {
   if (profile.heroImage) {
     return (
-      <Image
-        src={profile.heroImage}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
+      <>
+        <Image
+          src={profile.heroImage}
+          alt=""
+          fill
+          priority
+          quality={85}
+          sizes="100vw"
+          className="object-cover"
+        />
+        {/* Darken for text contrast and tint toward the page's navy/teal palette. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 55% at 50% 48%, rgb(11 17 32 / 0.55), transparent 100%), linear-gradient(180deg, rgb(11 17 32 / 0.25) 0%, rgb(11 17 32 / 0.3) 60%, rgb(11 17 32 / 0.85) 100%)",
+          }}
+        />
+      </>
     );
   }
 

@@ -119,12 +119,9 @@ function ProjectCard({ p }: { p: Project }) {
     >
       <div
         className={`flex flex-col justify-center px-6 pb-3.5 ${p.featured ? "h-[150px]" : "h-[130px]"}`}
-        style={{ background: `linear-gradient(135deg, ${p.color}33, ${p.color}08)` }}
+        style={{ background: "linear-gradient(135deg, rgb(94 234 212 / 0.12), rgb(94 234 212 / 0.02))" }}
       >
-        <div
-          className="text-[clamp(40px,5vw,64px)] leading-none font-extrabold tracking-[-0.03em]"
-          style={{ color: p.color }}
-        >
+        <div className="text-[clamp(40px,5vw,64px)] leading-none font-extrabold tracking-[-0.03em] text-acc">
           {p.metric}
         </div>
         <div className="mt-2 text-sm font-semibold text-mute">{p.metricLabel}</div>

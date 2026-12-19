@@ -50,7 +50,6 @@ export type Project = {
   /** Optional labelled lists, shown instead of `points` (e.g. my part vs the team's). */
   groups?: { label: string; points: string[] }[];
   tags: string[];
-  color: string;
   featured?: boolean;
   videos?: ProjectVideo[];
   images?: ProjectImage[];
@@ -79,9 +78,9 @@ export const profile = {
     // Put the PDF at public/cv.pdf and set this to "/cv.pdf".
     cv: "/cv.pdf" as string | null,
   },
-  // Put a photo at public/hero.jpg and set this to "/hero.jpg".
-  // Until then the illustrated landscape is shown.
-  heroImage: null as string | null,
+  // Circuit board macro photo by Alexandre Debiève on Unsplash (Unsplash License).
+  // Set to null to fall back to the illustrated landscape.
+  heroImage: "/hero.webp" as string | null,
   avatar: "/avatar.webp" as string | null,
 };
 
@@ -165,7 +164,6 @@ export const projects: Project[] = [
       "Tuned the PID balance controller, with MATLAB supporting the tuning work",
     ],
     tags: ["Arduino Uno", "MPU6050", "Embedded C++", "PID tuning", "MATLAB", "Team leadership"],
-    color: "#818cf8",
     featured: true,
     images: [
       {
@@ -238,7 +236,6 @@ export const projects: Project[] = [
       },
     ],
     tags: ["ESP32", "LoRa SX1278", "RS485 Modbus", "GPS", "Embedded C++", "Solar power", "IoT"],
-    color: "#5eead4",
     featured: true,
     images: [
       {
@@ -307,7 +304,6 @@ export const projects: Project[] = [
       "Shown as a design project. No fabrication or bench-test results are published for this board.",
     ],
     tags: ["KiCad", "PCB design", "Schematic capture", "L298N", "Motor drivers"],
-    color: "#38bdf8",
     featured: true,
     images: [
       {
@@ -339,7 +335,6 @@ export const projects: Project[] = [
       "I coordinated how the parts fit together, ran the testing schedule and led final delivery",
     ],
     tags: ["LDR sensors", "Servo control", "Solar"],
-    color: "#fbbf24",
   },
   {
     name: "Wall-Climbing Robot",
@@ -352,7 +347,6 @@ export const projects: Project[] = [
       "Coated the wheels for extra grip on the wall",
     ],
     tags: ["ESP32", "Robotics", "Fabrication"],
-    color: "#38bdf8",
   },
   {
     name: "Sports Analytics Dashboard",
@@ -365,7 +359,6 @@ export const projects: Project[] = [
       "Showed player performance, team comparisons and trends over time",
     ],
     tags: ["Pandas", "Plotly", "Seaborn", "EDA"],
-    color: "#f472b6",
   },
   {
     name: "Weather Forecast System",
@@ -378,7 +371,6 @@ export const projects: Project[] = [
       "Built the preprocessing and model-training pipeline",
     ],
     tags: ["Python", "Machine learning", "Data pipelines"],
-    color: "#a3e635",
   },
   {
     name: "SmartTutor, an AI Tutoring Website",
@@ -391,7 +383,6 @@ export const projects: Project[] = [
       "Built the pipelines for gathering and preparing the data, and helped connect it to the front end",
     ],
     tags: ["Python", "AI", "HTML/CSS"],
-    color: "#c084fc",
   },
   {
     name: "Custom Object Detection with YOLO",
@@ -404,7 +395,6 @@ export const projects: Project[] = [
       "Compared how the models performed under different training settings",
     ],
     tags: ["PyTorch", "YOLOv5/v8", "OpenCV"],
-    color: "#fb923c",
   },
   {
     name: "Smart Home Automation Prototype",
@@ -417,7 +407,6 @@ export const projects: Project[] = [
       "Wrote the interface logic in Python and C, then tested and debugged every input and output device",
     ],
     tags: ["Microcontrollers", "Python", "C"],
-    color: "#2dd4bf",
   },
 ];
 
