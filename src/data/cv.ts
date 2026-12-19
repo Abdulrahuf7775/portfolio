@@ -100,42 +100,39 @@ export const glance = {
 };
 
 export const about = {
-  lead: "I build machines that sense, decide and act, from the circuit board up to the AI model.",
+  lead: "Mechatronics engineering graduate focused on embedded systems and robotics.",
   // **bold** marks highlighted phrases.
   paragraphs: [
-    "I'm a **Mechatronics Engineering graduate** from the Federal University of Technology, Minna, where I finished with a **First Class (CGPA 4.70/5.00)**. My work sits where hardware meets intelligence: I wire up the sensors, write the firmware, tune the controllers, and then train the models that turn raw readings into decisions.",
-    "Two projects show the range. I led the team behind a **self-balancing delivery robot**, where I worked on sensor calibration, embedded C++ firmware and PID tuning, and which became a conference paper presented at the LSU African in Research Program 2.0. For my final-year project I built the **sensor and LoRa radio hardware** of a soil-monitoring system, while my teammate worked on the prediction and advisory layers.",
-    "I've also worked in industry, first in the **Automation Department at NNPC**, where I kept equipment records and engineering documentation for automation systems, then as a technical intern at **NITDA's National Centre for Artificial Intelligence and Robotics**, where I did Python data work and built dataset-preparation and model-training pipelines.",
-    "I'm now looking for graduate and junior roles in **embedded systems, controls, robotics and IoT**, with applied AI/ML as a supporting strength. I'm based in Ilorin and looking at Lagos-area, remote and international opportunities. Outside work, you'll find me tinkering with DIY electronics, analysing football stats, or working through maths challenges.",
+    "I'm a Mechatronics Engineering graduate of the Federal University of Technology, Minna, with a First Class degree (CGPA 4.70/5.00). I work on both the hardware and the software. That has meant wiring sensors, writing firmware and tuning controllers, and separately training machine learning models in Python.",
+    "My two main projects: I led the team that built a self-balancing delivery robot, where I worked on sensor calibration, embedded C++ firmware and PID tuning. It became a conference paper presented at the LSU African in Research Program 2.0. For my final-year project I built the sensor and LoRa radio hardware of a soil-monitoring system, while my teammate built the prediction and advisory software.",
+    "I've done two internships. At NNPC I worked in the Automation Department, keeping equipment records and engineering documentation for automation systems. At NITDA's National Centre for Artificial Intelligence and Robotics I did Python data work and built dataset-preparation and model-training pipelines.",
+    "I'm looking for graduate and junior roles in embedded systems, controls, robotics and IoT. Outside work I tinker with electronics, analyse football statistics and work through maths problems.",
   ],
 };
 
 export const experience: Entry[] = [
   {
-    when: "Jul 2025 — Nov 2025",
+    when: "Jul 2025–Nov 2025",
     title: "Technical Intern",
     org: "NITDA · National Centre for AI and Robotics (NCAIR), Abuja",
     points: [
-      "Chosen for a technical internship at NCAIR, Nigeria's national AI and robotics research centre",
-      "Sports analytics: ran the full data science workflow on football datasets, from data ingestion and cleaning to exploratory analysis, feature engineering, modelling and interactive charts",
-      "Weather forecasting: sourced the datasets from reliable meteorological sources and built the preprocessing and model-training pipeline",
-      "Built up my Python, machine learning and data science skills on real team projects",
+      "Sports analytics: took football datasets through ingestion, cleaning, exploratory analysis, feature engineering, modelling and interactive charts",
+      "Weather forecasting: sourced datasets from meteorological sources and built the preprocessing and model-training pipeline",
     ],
     tags: ["Python", "Pandas", "NumPy", "Plotly", "Seaborn", "Machine learning"],
   },
   {
-    when: "Jun 2025 — Jul 2025",
+    when: "Jun 2025–Jul 2025",
     title: "Engineering Intern, Automation Department",
     org: "NNPC, Abuja",
     points: [
-      "Worked in the Automation Department of Nigeria's national energy company",
-      "Kept the department's technical records up to date, including maintenance logs, equipment records, procurement documents and engineering reports for automation systems",
-      "Saw industrial-scale automation up close, along with the safety rules and engineering workflows that keep it running",
+      "Kept the department's maintenance logs, equipment records, procurement documents and engineering reports for automation systems up to date",
+      "Learned how safety protocols and engineering workflows are applied in an industrial automation department",
     ],
     tags: ["Industrial automation", "Technical documentation", "Safety protocols"],
   },
   {
-    when: "2021 — 2026",
+    when: "2021–2026",
     title: "Peer Tutor and Group Leader",
     org: "Federal University of Technology, Minna",
     points: [
@@ -151,7 +148,7 @@ export const projects: Project[] = [
   {
     name: "Self-Balancing Delivery Robot",
     slug: "self-balancing-robot",
-    meta: "2024 — 2026 · Team leader · Arduino Uno build",
+    meta: "2024–2026 · Team leader · Arduino Uno build",
     metric: "PID",
     metricLabel: "balance control, conference paper",
     summary:
@@ -353,10 +350,9 @@ export const projects: Project[] = [
     meta: "2025 · NITDA / NCAIR",
     metric: "Data",
     metricLabel: "to insight",
-    summary: "A football dashboard that turns raw match data into player and team insights.",
+    summary: "A football dashboard built from raw match data, with charts of player performance, team comparisons and trends over time.",
     points: [
-      "Took the full pipeline from raw dataset to interactive charts",
-      "Showed player performance, team comparisons and trends over time",
+      "Built the pipeline from raw dataset to interactive charts",
     ],
     tags: ["Pandas", "Plotly", "Seaborn", "EDA"],
   },
@@ -367,7 +363,7 @@ export const projects: Project[] = [
     metricLabel: "forecasting",
     summary: "A machine-learning app that forecasts the weather.",
     points: [
-      "Collected the data from authoritative meteorological sources",
+      "Collected the data from meteorological sources",
       "Built the preprocessing and model-training pipeline",
     ],
     tags: ["Python", "Machine learning", "Data pipelines"],
@@ -377,9 +373,9 @@ export const projects: Project[] = [
     meta: "2024 · Core logic developer",
     metric: "AI",
     metricLabel: "tutor",
-    summary: "An AI-powered website that helps students learn.",
+    summary: "A tutoring website that uses AI to help students learn.",
     points: [
-      "Designed the intelligence layer that powers the tutoring",
+      "Wrote the core logic behind the tutoring",
       "Built the pipelines for gathering and preparing the data, and helped connect it to the front end",
     ],
     tags: ["Python", "AI", "HTML/CSS"],
@@ -423,18 +419,18 @@ export const research = {
 
 export const education: Entry[] = [
   {
-    when: "2021 — 2026",
+    when: "2021–2026",
     title: "B.Eng. Mechatronics Engineering, First Class",
     org: "Federal University of Technology, Minna",
     points: [
-      "CGPA 4.70 / 5.00, consistently among the top students in the department",
+      "CGPA 4.70 / 5.00",
       "VC Academic Merit List five years running, from 100 to 500 Level",
       "Final-year project: Design and Implementation of a Multi-Sensor Soil Monitoring and LoRa Communication System for Precision Farming Applications",
       "Coursework: Embedded Systems, Control Systems, Robotics and Automation, Digital Electronics, MEMS, Machine Learning, Signal Processing",
     ],
   },
   {
-    when: "2014 — 2020",
+    when: "2014–2020",
     title: "WASSCE",
     org: "Flora College, Ilorin",
     points: ["Passed every subject with A to C grades, including English Language and Mathematics"],
@@ -463,8 +459,8 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const contact = {
-  heading: "Let's build something smart together.",
-  body: "I'm open to graduate and junior roles in embedded systems, controls, robotics and IoT, with applied AI/ML as a supporting strength. I'm based in Ilorin, Nigeria, and looking at Lagos-area, remote and international opportunities. Email is the fastest way to reach me. References are available on request.",
+  heading: "Get in touch",
+  body: "I'm looking for graduate and junior roles in embedded systems, controls, robotics and IoT. I'm based in Ilorin, Nigeria, and open to roles in the Lagos area, remote, or abroad. Email is the fastest way to reach me. References are available on request.",
 };
 
 export const sections = [

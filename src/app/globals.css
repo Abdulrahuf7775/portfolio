@@ -78,6 +78,45 @@ body::before {
   }
 }
 
+/* Full-screen loader: shown from first paint until the page's assets have loaded. */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  transition: opacity 0.4s ease;
+}
+.page-loader[data-fading] {
+  opacity: 0;
+  pointer-events: none;
+}
+.page-loader-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgb(94 234 212 / 0.18);
+  border-top-color: var(--color-acc);
+  animation: page-loader-spin 0.8s linear infinite;
+}
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-loader-spinner {
+    animation: none;
+    border-color: var(--color-acc);
+    opacity: 0.7;
+  }
+}
+/* Stop the page scrolling underneath the loader; lifts when the loader unmounts. */
+html:has(.page-loader) {
+  overflow: hidden;
+}
+
 /* Scroll cue */
 .cue-mouse {
   width: 22px;

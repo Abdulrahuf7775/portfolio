@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import PageLoader from "@/components/PageLoader";
 import { profile } from "@/data/cv";
 import "./globals.css";
 
@@ -28,7 +29,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <PageLoader />
+        {/* Without JavaScript the loader could never lift, so hide it. */}
+        <noscript>
+          <style>{`.page-loader{display:none!important}`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }
