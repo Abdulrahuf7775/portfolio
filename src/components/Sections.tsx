@@ -19,7 +19,6 @@ import {
   type Project,
 } from "@/data/cv";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
-import { ProjectMedia } from "./ProjectMedia";
 
 /** Renders **bold** spans from the data file. */
 function Rich({ text }: { text: string }) {

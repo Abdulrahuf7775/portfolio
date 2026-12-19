@@ -10,7 +10,7 @@ const stars = Array.from({ length: 70 }, (_, i) => {
 export default function HeroBackground() {
   if (profile.heroImage) {
     return (
-      <>
+      <div className="absolute inset-0 isolate">
         <Image
           src={profile.heroImage}
           alt=""
@@ -19,17 +19,26 @@ export default function HeroBackground() {
           quality={85}
           sizes="100vw"
           className="object-cover"
+          style={{ filter: "grayscale(0.5) contrast(1.05)" }}
         />
-        {/* Darken for text contrast and tint toward the page's navy/teal palette. */}
+        {/* Brand tint: pulls the photo's warm colours into the site's navy/teal palette. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-70"
+          style={{ background: "#1e4a63", mixBlendMode: "color" }}
+        />
+        {/* Soft teal glow behind the headline, echoing the accent colour. */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 60% 55% at 50% 48%, rgb(11 17 32 / 0.55), transparent 100%), linear-gradient(180deg, rgb(11 17 32 / 0.25) 0%, rgb(11 17 32 / 0.3) 60%, rgb(11 17 32 / 0.85) 100%)",
+              "radial-gradient(ellipse 55% 50% at 50% 42%, rgb(94 234 212 / 0.10), transparent 70%)",
           }}
         />
-      </>
+        {/* Legibility scrim (see .hero-scrim in globals.css). */}
+        <div aria-hidden="true" className="hero-scrim absolute inset-0" />
+      </div>
     );
   }
 
